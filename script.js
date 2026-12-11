@@ -4,20 +4,38 @@ function connect() {
     var searchTerm = document.getElementById("searchBox").value;
     resultLimit = parseInt(document.getElementById("resultCount").value);
 
+    if (searchTerm == "" || isNaN(resultLimit) || resultLimit < 1) {
+        alert("Please enter a meal name and a valid number.");
+        return;
+    }
+
+    document.getElementById("displayArea").textContent = "";
+    document.getElementById("showAllButton").hidden = true;
+    document.getElementById("searchButton").disabled = true;
+    document.getElementById("status").textContent = "Searching...";
+    window.scrollTo(0, 0);
+
     var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`;
 
     fetch(url)
     .then(res => res.json())
-    .then(data => display(data));
+    .then(data => display(data))
+    .catch(error => {
+        document.getElementById("status").textContent = "Unable to load meals.";
+        document.getElementById("searchButton").disabled = false;
+    });
 }
 
 function display(data) {
     mealData = data;
     var oldContent = document.getElementById("displayArea");
     oldContent.textContent = "";
-    var count = resultLimit;
-    if (count > data.meals.length) {
-        count = data.meals.length;
+    document.getElementById("searchButton").disabled = false;
+
+
+    if (data.meals == null || data.meals.length == 0) {
+        document.getElementById("status").textContent = "No meals found.";
+        return;
     }
     var count = resultLimit;
     if (count > data.meals.length) {
