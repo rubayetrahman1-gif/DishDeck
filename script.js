@@ -1,5 +1,8 @@
+var mealData;
+var resultLimit;
 function connect() {
     var searchTerm = document.getElementById("searchBox").value;
+    resultLimit = parseInt(document.getElementById("resultCount").value);
 
     var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`;
 
@@ -9,10 +12,19 @@ function connect() {
 }
 
 function display(data) {
+    mealData = data;
     var oldContent = document.getElementById("displayArea");
     oldContent.textContent = "";
+    var count = resultLimit;
+    if (count > data.meals.length) {
+        count = data.meals.length;
+    }
+    var count = resultLimit;
+    if (count > data.meals.length) {
+        count = data.meals.length;
+    }
 
-    for (var i = 1; i <= data.meals.length; i++) {
+    for (var i = 1; i <= count; i++) {
         var newDiv = document.createElement("div");
         newDiv.classList.add("innerStyle", "col-md-6", "col-xl-4");
 
@@ -35,4 +47,12 @@ function display(data) {
 
         oldContent.appendChild(newDiv);
     }
+
+    document.getElementById("status").textContent = `Showing ${count} of ${data.meals.length} meals.`;
+    document.getElementById("showAllButton").hidden = count == data.meals.length;
+
+}
+function showAll() {
+    resultLimit = mealData.meals.length;
+    display(mealData);
 }
