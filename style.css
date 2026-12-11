@@ -1,0 +1,25 @@
+body {
+    background-color: #E1D3B6;
+    color: #2F3A2E;
+    font-family: Arial, sans-serif;
+}
+
+header, footer {
+    background-color: #4F6251;
+    color: #F9F7F0;
+}
+
+.cardColor, .card {
+    background-color: #F9F7F0;
+    border: 1px solid #A3B18A;
+    border-radius: 12px;
+}
+
+.btn.btn-success {
+    background-color: #4F6251;
+    border-color: #4F6251;
+}
+
+.btn.btn-success:hover {
+    background-color: #394A3B;
+}
