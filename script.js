@@ -49,6 +49,7 @@ function display(data) {
         newDiv.innerHTML = `
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
+                    <h4>${data.meals[i-1].strMeal}</h4>
                     <p>
                         <b>Meal Name:</b> ${data.meals[i-1].strMeal}<br>
                         <b>Meal ID:</b> ${data.meals[i-1].idMeal}<br>

@@ -23,3 +23,23 @@ header, footer {
 .btn.btn-success:hover {
     background-color: #394A3B;
 }
+
+.card {
+    overflow: hidden;
+}
+
+.card h4 {
+    color: #4F6251;
+    font-weight: bold;
+}
+
+.innerStyle img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+.instructions {
+    white-space: pre-line;
+    line-height: 1.6;
+}
